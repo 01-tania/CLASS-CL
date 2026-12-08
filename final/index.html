@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUILD THE BAHU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="rishta-dot-bg p-3 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- ================================================================= -->
+    <!-- VIEW 0: RISHTA COLUMN START SCREEN (PURPLE & GOLD FUSION)         -->
+    <!-- ================================================================= -->
+    <section id="viewStart" class="min-h-[88vh] flex items-center justify-center py-3">
+      <div class="pop-card rishta-broadsheet w-full max-w-[720px] overflow-hidden">
+        <div class="px-4 sm:px-6 py-2.5 bg-[#FFF2C6] border-b-2 border-[#171526] flex flex-wrap items-center justify-between gap-2 font-mono-spec text-[11px] font-bold uppercase">
+          <span class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#1DB5A0] border-[1.5px] border-[#171526] shrink-0"></span>
+            <span> 5 Groom Biodatas Pending </span>
+          </span>
+          <span class="text-[#2832C2]"> Junior Matchmaker</span>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-white">
+          <div class="md:col-span-7 space-y-4 text-left">
+
+            <h1 class="font-display text-3xl sm:text-[38px] font-extrabold tracking-tight text-[#2832C2] leading-[1.02]">
+              BUILD THE BAHU 
+            </h1>
+
+            <p class="font-editorial italic text-sm sm:text-base text-[#4B465E] leading-relaxed">
+              Your career in matchmaking starts here.
+            </p>
+
+            <div class="p-3.5 rounded-xl bg-[#FDF5E2] border-[1.75px] border-dashed border-[#171526]/40 font-mono-spec text-[11px] text-[#3A354D] space-y-1">
+              <div>• Read the Groom Biodatas</div>
+              <div>• Create the Ideal Bahu </div>
+              <div>• Satisfy Every Expectations & Keep Matching</div>
+            </div>
+
+            <button
+              id="startGameBtn"
+              type="button"
+              onclick="startGame()"
+              class="pop-btn w-full sm:w-auto px-6 py-3.5 bg-[#FF1E6E] text-white font-display text-sm sm:text-base font-extrabold uppercase tracking-wider cursor-pointer"
+            >
+              OPEN BIODATAS ➔
+            </button>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[215px] aspect-[3/4] rounded-[20px] border-2 border-[#171526] bg-[#FFFDF9] flex items-center justify-center overflow-hidden shadow-[3px_3px_0px_#171526]">
+              <svg id="startBrideSvg" viewBox="0 0 240 300" class="w-full h-full" role="img" aria-label="Chibi bride preview in purple and gold styling">
+                <path
+                  d="M34 282 L34 114 Q34 34 120 34 Q206 34 206 114 L206 282"
+                  fill="none"
+                  stroke="#FFB703"
+                  stroke-width="2.2"
+                  stroke-dasharray="5 4"
+                />
+                <g id="startBackHair"></g>
+                <g id="startBody"></g>
+                <g id="startOutfit"></g>
+                <g id="startHead"></g>
+                <g id="startFrontHair"></g>
+                <g id="startJewelry"></g>
+              </svg>
+            </div>
+ 
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GAME SHELL (HIDDEN UNTIL START IS CLICKED) -->
+    <div id="gameShell" class="hidden space-y-5">
+
+      <!-- TOP BAR -->
+      <header class="pop-card px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="showView('levels')" class="text-left cursor-pointer">
+            <div class="flex items-center gap-2">
+              <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#2832C2]">
+                BUILD THE BAHU
+              </span>
+              <span class="font-mono-spec text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#FF1E6E] text-white border border-[#171526]">
+              2026
+              </span>
+            </div>
+            <p class="font-mono-spec text-[11px] text-[#5B5670]">Become the Ultimate Matchmaker</p>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono-spec text-xs">
+          <span id="headerLevelBadge" class="px-3 py-1.5 rounded-lg bg-[#FFF3C4] border border-[#171526] font-bold">
+            Level 1 / 5
+          </span>
+          <button type="button" onclick="showView('levels')" class="pop-btn bg-white px-3 py-1.5 font-bold cursor-pointer">
+            All Levels
+          </button>
+          <button type="button" onclick="showView('reflection')" class="pop-btn bg-[#FDE4EC] px-3 py-1.5 font-bold cursor-pointer">
+            Report
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 1: 5 SEQUENTIAL FIXED LEVELS                                 -->
+      <!-- ================================================================= -->
+      <section id="viewLevels" class="space-y-5">
+        <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 2: GROOM BIODATA + 4-STEP NEUTRAL BRIDE BUILDER              -->
+      <!-- ================================================================= -->
+      <section id="viewBuilder" class="hidden space-y-5">
+
+        <div id="activeGroomBanner" class="pop-card p-4 sm:p-5 bg-[#2832C2] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono-spec text-xs">
+          <button type="button" onclick="setBuilderStep(0)" data-step-tab="0" class="builder-step-tab pop-btn p-3 text-left font-bold cursor-pointer">
+            01 · Appearance
+          </button>
+          <button type="button" onclick="setBuilderStep(1)" data-step-tab="1" class="builder-step-tab pop-btn p-3 text-left font-bold cursor-pointer">
+            02 · Personality
+          </button>
+          <button type="button" onclick="setBuilderStep(2)" data-step-tab="2" class="builder-step-tab pop-btn p-3 text-left font-bold cursor-pointer">
+            03 · Education &amp; Roots
+          </button>
+          <button type="button" onclick="setBuilderStep(3)" data-step-tab="3" class="builder-step-tab pop-btn p-3 text-left font-bold cursor-pointer">
+            04 · Life After Marriage
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <aside class="lg:col-span-5 pop-card p-5 space-y-4 lg:sticky lg:top-4">
+            <div class="flex items-center justify-between font-mono-spec text-xs">
+              <span class="font-bold uppercase text-[#2832C2]">The Bride</span>
+              <span id="chibiMetaBadge" class="px-2.5 py-0.5 rounded-full bg-[#FFF8EE] border border-[#171526] font-semibold">
+                Age 24 · 5'4"
+              </span>
+            </div>
+
+            <div class="w-full max-w-[260px] mx-auto aspect-[4/5] rounded-2xl border-2 border-[#171526] bg-[#FFF8EE] flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 240 300" class="w-full h-full" role="img" aria-label="Chibi Bride Character">
+                <path d="M26 284 L26 112 Q26 28 120 28 Q214 28 214 112 L214 284" fill="#FFFDF9" stroke="#FFB703" stroke-width="2.5" stroke-dasharray="5 4" />
+                <g id="chibiBackHair"></g>
+                <g id="chibiBody"></g>
+                <g id="chibiOutfit"></g>
+                <g id="chibiHead"></g>
+                <g id="chibiFrontHair"></g>
+                <g id="chibiJewelry"></g>
+              </svg>
+            </div>
+
+            <div class="flex items-center gap-2 font-mono-spec text-xs">
+              <label for="brideNameInput" class="font-bold shrink-0">Bride's Name:</label>
+              <input
+                id="brideNameInput"
+                type="text"
+                maxlength="28"
+                value="Ananya"
+                aria-label="Bride's Name"
+                oninput="updateBrideName(this.value)"
+                class="w-full px-3 py-1.5 rounded-lg border-[1.75px] border-[#171526] bg-[#FFFDF9] font-semibold"
+              />
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#FFF8EE] border border-[#171526]/25 flex items-center justify-between font-mono-spec text-xs">
+              <span>Proposals Sent: <strong id="levelAttemptCount">0</strong></span>
+              <span>Edits logged: <strong id="levelChangeCount">0</strong></span>
+            </div>
+          </aside>
+
+          <div class="lg:col-span-7 pop-card p-5 sm:p-6 space-y-5">
+            <div id="builderStepBody" class="space-y-5"></div>
+
+            <div class="pt-3 border-t border-dashed border-[#171526]/25 flex items-center justify-between gap-3">
+              <button type="button" onclick="prevBuilderStep()" id="prevStepBtn" class="pop-btn bg-white px-4 py-2.5 font-mono-spec text-xs font-bold cursor-pointer">
+                ← Previous
+              </button>
+              <button type="button" onclick="nextBuilderStep()" id="nextStepBtn" class="pop-btn bg-[#2832C2] text-white px-5 py-2.5 font-mono-spec text-xs font-bold cursor-pointer">
+                Next Step ➔
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 3: VERDICT, ATTEMPT LOG & CHANGED ATTRIBUTES                 -->
+      <!-- ================================================================= -->
+      <section id="viewVerdict" class="hidden space-y-5">
+        <div class="pop-card p-5 sm:p-7 space-y-5" id="verdictCard"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="pop-card p-5 space-y-3">
+            <h3 class="font-mono-spec text-xs font-bold uppercase tracking-wider text-[#2832C2]">
+              Attempt Log 
+            </h3>
+            <ul id="attemptLogList" class="space-y-2 font-mono-spec text-xs"></ul>
+          </div>
+
+          <div class="pop-card p-5 space-y-3">
+            <h3 class="font-mono-spec text-xs font-bold uppercase tracking-wider text-[#FF1E6E]">
+              Attributes Changed
+            </h3>
+            <ul id="changedLogList" class="space-y-2 font-mono-spec text-xs"></ul>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="showView('levels')" class="pop-btn bg-white px-4 py-2.5 font-mono-spec text-xs font-bold cursor-pointer">
+            ← All Biodatas
+          </button>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="retrySameLevelBtn" onclick="retryCurrentLevel()" class="pop-btn bg-[#FFB703] text-[#171526] font-display font-bold text-sm px-5 py-3 cursor-pointer">
+              Rebuild Bride
+            </button>
+            <button type="button" id="advanceNextLevelBtn" onclick="advanceToNextLevel()" class="hidden pop-btn bg-[#2832C2] text-white font-display font-bold text-sm px-5 py-3 cursor-pointer">
+              Next Level ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 4: Stats Screen                   -->
+      <!-- ================================================================= -->
+      <section id="viewReflection" class="hidden space-y-5">
+        <div class="pop-card p-6 sm:p-8 space-y-6 bg-gradient-to-b from-white to-[#FFF8EE]">
+          <div class="space-y-1.5">
+            <p class="font-mono-spec text-xs font-bold uppercase tracking-wider text-[#FF1E6E]">
+              MATCHMAKER REPORT
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#171526]">
+             Your Matchmaking Results
+            </h2>
+            <p class="font-editorial italic text-base sm:text-lg text-[#4B465E]">
+              Here's how you performed across the five families.
+            </p>
+          </div>
+
+          <div id="reflectionStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-spec"></div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-white border-[1.75px] border-[#171526] space-y-2">
+            <div class="font-mono-spec text-xs font-bold uppercase text-[#2832C2]">
+              Proposal History
+            </div>
+            <ul id="reflectionChangesList" class="space-y-1.5 font-mono-spec text-xs text-[#2E2A3E]"></ul>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="showView('levels')" class="pop-btn bg-white px-4 py-2.5 font-mono-spec text-xs font-bold cursor-pointer">
+              ← Biodatas
+            </button>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
